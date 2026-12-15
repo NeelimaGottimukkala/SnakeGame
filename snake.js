@@ -143,39 +143,135 @@ playAgainBtn.addEventListener('click', () => {
 window.requestAnimationFrame(main);
 #hi
 
-Analyze and achieve maximum possible test coverage for "RevenueAllocationUtilTest.java" and "QuotationUtilTest.java".
+  I have a Google Sheets workbook named "Visible Promotions BAU (11/Nov/2026)". It contains multiple tabs related to promotions, Salesforce data, promotion content, migration, and mapping.
 
-First, inspect the complete implementation of "RevenueAllocationUtil.java" and "QuotationUtil.java", along with their existing test classes.
+I have shared screenshots showing the workbook structure. One important column visible in the workbook is "JSON_Content__c", but I do NOT want to restrict the search to this column.
 
-Tasks:
+My requirement
 
-1. Identify every method, condition, branch, and execution path that is not covered by the existing tests.
-2. Add test cases for all missing scenarios in "RevenueAllocationUtilTest.java" and "QuotationUtilTest.java".
-3. Cover positive cases, negative cases, null values, empty inputs, boundary conditions, exception handling, and all possible conditional branches.
-4. Ensure every test validates the expected result and actual business logic.
-5. Use the existing JUnit and Mockito versions, coding standards, mocks, and test setup.
-6. Reuse existing test cases and setup wherever possible. Avoid duplicate or unnecessary tests.
-7. Do not change production code, existing business logic, Maven configuration, dependencies, or unrelated files.
-8. Do not remove or weaken existing assertions just to make tests pass.
-9. Execute both test classes and verify the JaCoCo coverage report.
-10. Fix any issues in the newly added test cases.
+I want a Python automation script that searches for the HTML "<p>" tag across ALL Excel files and ALL sheets/tabs.
 
-Important:
+1. Files and sheets to scan
 
-- Work specifically on "RevenueAllocationUtilTest.java" and "QuotationUtilTest.java".
-- Do not just provide suggestions or a list of missing scenarios. Implement the actual test cases.
-- Maven currently encounters a 401 Unauthorized error while accessing the private Artifactory plugin. If this happens, do not stop the task. Continue analyzing the code and writing the test cases.
-- Do not claim 100% coverage unless it is confirmed by the JaCoCo report.
+Scan every Excel file provided in the input folder and every sheet inside each Excel file.
 
-Final output:
+Some visible sheet names are:
 
-- Test methods added to each class.
-- Scenarios covered.
-- Files modified.
-- Test execution results.
-- JaCoCo line and branch coverage percentages for both utility classes.
-- Any remaining uncovered scenarios and reasons.
+- Active in Matrixx
+- Data Migration Fallback Service Promotions
+- In Market Promos as of 28/11/2026
+- Promotions - Salesforce_Normalized for NSA
+- Promotions - Salesforce Dump
+- Redemption Codes
+- Promotion Items
+- Promotion Model Content
+- Promotion Model Content_JSON
+- Promotion Compatibility
+- Mapping for UI Contents (BAU to NSA)
+- Promotion Priority (Matrixx)
+- Queries
+- QA/Migration Status
+- DPM Localization
 
-Start by inspecting the existing code and tests, then implement the missing test cases.
+These are examples from the screenshots. Automatically detect and scan all available sheet names instead of hardcoding them.
 
- 
+2. Search requirement
+
+Search every populated cell in every sheet for HTML paragraph opening tags:
+
+- "<p>"
+- "<p class="...">"
+- "<p style="...">"
+- "<P>"
+- Other valid "<p>" opening-tag variations.
+
+Use a proper regular expression to identify opening paragraph tags without incorrectly matching unrelated HTML tags.
+
+Do not search only the JSON_Content__c column. Search all columns.
+
+3. Extract complete related promotion details
+
+Whenever "<p>" is found, extract:
+
+1. Excel file name.
+2. Sheet name.
+3. Excel row number.
+4. Column header.
+5. Column letter.
+6. Complete matching cell content.
+7. Complete original row data.
+8. Promotion ID, if available.
+9. Promotion name, if available.
+10. Number of "<p>" opening tags in that cell.
+
+If multiple cells in one row contain "<p>", capture every matching cell.
+
+Do not lose any promotion details.
+
+4. Consolidated output
+
+Generate one Excel report named "P_Tag_Analysis_Report.xlsx".
+
+Create these output sheets:
+
+P_Tag_Matches
+
+- File Name
+- Sheet Name
+- Row Number
+- Promotion ID
+- Promotion Name
+- Column Name
+- Column Letter
+- Matching Cell Content
+- P Tag Count
+- Complete Original Row Data
+
+Summary
+
+- File Name
+- Sheet Name
+- Total Matching Rows
+- Total Matching Cells
+- Total P Tag Occurrences
+
+All_Sheet_Summary
+
+- File Name
+- Sheet Name
+- Total Rows Scanned
+- Total Cells Scanned
+- Matching Rows
+- Matching Cells
+- P Tag Occurrences
+
+5. Important conditions
+
+- Scan all sheets automatically.
+- Scan all columns, including JSON_Content__c.
+- Do not skip hidden sheets.
+- Do not skip sheets with no matches.
+- Do not stop after finding the first match.
+- Avoid duplicate matching-cell records.
+- Preserve the original Excel files without modifying them.
+- Handle JSON, HTML, multiline strings, null values, and empty cells.
+- Handle large Excel files.
+- Support multiple ".xlsx" and ".xlsm" files in an input folder.
+- Print progress while scanning each file and sheet.
+
+6. Final execution
+
+Use Python with openpyxl and regular expressions.
+
+Provide:
+
+1. Complete runnable Python code.
+2. Required pip installation commands.
+3. Input folder configuration.
+4. Instructions to execute in VS Code.
+5. Output Excel generation.
+6. Final terminal summary with total files, sheets, matching rows, matching cells, and total "<p>" occurrences.
+
+Before writing the code, understand the entire requirement and provide a reliable implementation.
+
+IMPORTANT: I need the complete promotion row details wherever "<p>" occurs, across every file and every tab. Do not limit the script to a particular sheet or column. Do not modify the source files.
